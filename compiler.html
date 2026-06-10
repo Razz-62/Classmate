@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassMate Compiler</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
+    <link rel="stylesheet" href="compiler.css">
+</head>
+
+<body>
+    <header>
+        <h2 class="H1">Online<span>Compiler</span></h2>
+        <label for="toggler">&#9776;</label>
+        <input type="checkbox" id="toggler">
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="index.html">About</a>
+            <a href="index.html">Contact</a>
+            <select id="language">
+                <option value="" selected disabled>Select Language</option>
+                <option value="71">Python</option>
+                <option value="54">C++</option>
+                <option value="50">C</option>
+                <option value="62">Java</option>
+                <option value="63">JavaScript</option>
+                <option value="html">HTML/CSS/JS</option>
+            </select>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="editor-container">
+            <div class="editor-header">Editor</div>
+            <textarea class="editor"></textarea>
+        </div>
+        <div class="right-panel">
+            <textarea id="io-box" placeholder="Input/Output"></textarea>
+            <button class="run-btn">Run</button>
+            <iframe id="htmlOutput"></iframe>
+        </div>
+    </div>
+
+    <!-- CodeMirror JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/clike/clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/xml/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"></script>
+
+    <!-- Your editor JS -->
+    <script src="compiler.js"></script>
+</body>
+
+</html>

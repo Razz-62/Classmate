@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Join a Club — Class Mate</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Reset & base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    /* Color system copied from aiChatbot theme */
+    :root {
+      --text-color: #222;
+      --subheading-color: #A0A0A0;
+      --placeholder-color: #6C6C6C;
+      --primary-color: #FFFFFF;
+      --secondary-color: #E9EEF6; /* frosted card */
+      --secondary-hover-color: #DBE1EA;
+  --accent-grad-start: #A8E6FF; /* light blue start */
+  --accent-grad-end: #4FC3F7; /* light blue end */
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--primary-color);
+      color: var(--text-color);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-top: 60px; /* Height of navbar */
+      margin: 0;
+    }
+
+    /* Background video & overlay */
+
+    video#bgVideo {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -3;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      /* keep video visible but provide a light frosted wash that matches the aiChatbot theme */
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(8px) saturate(95%);
+      z-index: -2;
+    }
+
+    /* Container (frosted glass) */
+    .page-wrap {
+      width: 90%;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 30px;
+      border-radius: 18px;
+      background: var(--secondary-color);
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .header-top h1 {
+      /* Use a solid, high-contrast color so the title is visible on the page-wrap */
+      color: var(--text-color);
+      font-size: 1.9rem;
+      letter-spacing: .2px;
+      /* remove gradient clip/transparent fill to ensure readability */
+    }
+
+    /* Logo (TOP) */
+    .logo-wrap {
+      width: 120px;
+      height: 120px;
+      border-radius: 60px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid rgba(0, 191, 165, 0.12);
+      overflow: hidden;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Grid form */
+    form#clubForm {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(3, 1fr);
+      /* default 3 columns */
+      align-items: start;
+    }
+
+    /* Full-width elements that should span columns */
+    .span-3 {
+      grid-column: 1 / -1;
+    }
+
+    .span-2 {
+      grid-column: 1 / span 2;
+    }
+
+    label {
+      display: block;
+      font-size: .9rem;
+      margin-bottom: 6px;
+      color: var(--subheading-color);
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary-color);
+      color: var(--text-color);
+      font-size: 0.95rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    input::placeholder {
+      color: #666
+    }
+
+    /* Fee display */
+    .fee-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      color: var(--text-color);
+    }
+
+    /* Submit */
+    .actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      /* solid blue button (no gradient) */
+      background: var(--accent-grad-end);
+      border: none;
+      padding: 12px 22px;
+      border-radius: 28px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      transition: transform .14s ease, box-shadow .14s ease, background .12s ease;
+      box-shadow: 0 6px 18px rgba(79,195,247,0.12);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: #2fa8d6; /* slightly darker blue on hover */
+      box-shadow: 0 12px 36px rgba(47,168,214,0.14);
+    }
+
+    /* Error styling */
+    .input-error {
+      outline: 2px solid rgba(255, 80, 80, .9);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #00e0ff;
+      color: #000;
+      padding: 10px 16px;
+      border-radius: 10px;
+      display: none;
+      box-shadow: 0 6px 26px rgba(0, 0, 0, .4);
+      font-weight: 600;
+    }
+
+    /* Navbar styles */
+    .navbar {
+      background-color: var(--primary-color);
+      color: var(--text-color);
+      padding: 10px 20px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+      height: 60px;
+    }
+
+    .navbar-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 5px auto;
+    }
+
+    .navbar-logo h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .navbar-menu {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar-menu li {
+      margin-left: 20px;
+    }
+
+    .navbar-menu a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+
+    .navbar-menu a:hover {
+      color: var(--accent-grad-end);
+    }
+
+    .navbar-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .navbar-toggle .bar {
+      width: 25px;
+      height: 3px;
+      background-color: rgb(0, 0, 0);
+      margin: 3px 0;
+      transition: 0.3s;
+    }
+
+    /* RESPONSIVE: medium screens 2 columns */
+    @media (max-width: 1100px) {
+      form#clubForm {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .span-3 {
+        grid-column: 1 / -1;
+      }
+
+      /* stays full-width */
+      .span-2 {
+        grid-column: 1 / -1;
+      }
+
+      /* make span-2 collapse to full width on mid */
+      .header-top h1 {
+        font-size: 1.6rem
+      }
+    }
+
+    /* MOBILE: 1 column */
+    @media (max-width: 700px) {
+      .page-wrap {
+        padding: 18px;
+        margin: 18px auto;
+      }
+
+      form#clubForm {
+        grid-template-columns: 1fr;
+      }
+
+      .logo-wrap {
+        width: 96px;
+        height: 96px;
+        border-radius: 48px;
+      }
+
+      .header-top h1 {
+        font-size: 1.4rem
+      }
+
+      .actions {
+        justify-content: center
+      }
+    }
+
+    /* Mobile styles for navbar */
+    @media (max-width: 768px) {
+      .navbar-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 30%;
+        background-color: #ffffff;
+        padding: 5px 0;
+      }
+
+      .navbar-menu.active {
+        display: flex;
+      }
+
+      .navbar-menu li {
+        margin: 12px;
+        text-align: right;
+      }
+
+      .navbar-toggle {
+        display: flex;
+      }
+    }
+
+    /* Footer styles */
+    footer {
+      width: 100%;
+      max-height: 180px;
+      text-align: center;
+      background-color: #3f4041;
+      color: white;
+      padding: 20px;
+      margin-top: auto;
+    }
+
+    footer p {
+      text-align: center;
+      color: white;
+      font-weight: 500;
+      margin: 10px 0;
+    }
+
+    .footer-bottom-content {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      align-items: center;
+    }
+
+    footer .social-links {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    footer .social-links span {
+      margin-right: 5px;
+      font-size: 0.95em;
+    }
+
+    footer .social-links a {
+      color: white;
+      font-size: 1.2em;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.1);
+      text-decoration: none;
+    }
+
+    footer .social-links a:hover {
+      color: orangered;
+      background-color: rgba(255, 69, 0, 0.2);
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-logo">
+        <h2>CGPA <span style="color: orangered;">Calculator</span></h2>
+      </div>
+      <ul class="navbar-menu" id="navbarMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="compiler.html">Online Compiler</a></li>
+        <li><a href="PreviousQ.html">Question Bank</a></li>
+      </ul>
+      <div class="navbar-toggle" id="navbarToggle">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Background video-->
+  <video id="bgVideo" autoplay muted playsinline preload="auto"></video>
+  <div class="overlay"></div>
+
+  <div class="overlay"></div>
+
+  <main class="page-wrap" role="main" style="margin-top: 2rem;">
+    <div class="header-top">
+      <div class="logo-wrap" aria-hidden="true">
+        <img id="topLogo" src="images/default.png" alt="Club logo">
+      </div>
+      <h1>Join Leading University Clubs</h1>
+    </div>
+
+    <form id="clubForm" novalidate>
+      <!-- Club select (span across columns) -->
+      <div class="span-3">
+        <label for="clubSelect">Select Club <small style="color:#9be7e6">* required</small></label>
+        <select id="clubSelect" required>
+          <option value="">-- choose club --</option>
+          <option value="LUSC">LUSC - Sports Club</option>
+          <option value="LUPS">LUPS - Photography Society</option>
+          <option value="LUMUNA">LUMUNA - MUN Association</option>
+          <option value="LUDC">LUDC - Debating Club</option>
+          <option value="LUCC">LUCC - Cultural Club</option>
+          <option value="LUIEEE">LUIEEE - Electrical & Electronics Club</option>
+          <option value="LULC">LULC - Language Club</option>
+          <option value="LURS">LURS - Research Society</option>
+          <option value="LUBC">LUBC - Business Club</option>
+          <option value="LUSS">LUSS - Social Service Club</option>
+        </select>
+      </div>
+
+      <!-- Fee box -->
+      <div class="fee-box span-3" id="feeBox">Membership fee: —</div>
+
+      <!-- Left column -->
+      <div class="form-group">
+        <label for="department">Department <small style="color:#9be7e6">* </small></label>
+        <select id="department" required>
+          <option value="">Select Department</option>
+          <option>Department of Business Administration</option>
+          <option>Department of CSE</option>
+          <option>Department of English</option>
+          <option>Department of Architecture</option>
+          <option>Department of Law</option>
+          <option>Department of Civil Engineering</option>
+          <option>Department of EEE</option>
+          <option>Department of Islamic Studies</option>
+          <option>Department of Public Health</option>
+          <option>Department of Tourism and Hospitality Management</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="batch">Batch <small style="color:#9be7e6">* </small></label>
+        <select id="batch" required>
+          <option value="">Select Batch</option>
+          <option>58</option>
+          <option>59</option>
+          <option>60</option>
+          <option>61</option>
+          <option>62</option>
+          <option>63</option>
+          <option>64</option>
+          <option>65</option>
+          <option>66</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="section">Section <small style="color:#9be7e6">* </small></label>
+        <select id="section" required>
+          <option value="">Select Section</option>
+          <option>A</option>
+          <option>B</option>
+          <option>C</option>
+          <option>D</option>
+          <option>E</option>
+          <option>F</option>
+          <option>G</option>
+        </select>
+      </div>
+
+      <!-- Middle / other columns -->
+      <div class="form-group">
+        <label for="fullname">Full Name <small style="color:#9be7e6">* </small></label>
+        <input id="fullname" type="text" placeholder="Your full name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="studentId">Student ID <small style="color:#9be7e6">* </small></label>
+        <input id="studentId" type="text" placeholder="e.g., 21303058" required />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number <small style="color:#9be7e6">* </small></label>
+        <input id="phone" type="tel" placeholder="017XXXXXXXX" pattern="01[0-9]{9}" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email <small style="color:#9be7e6">* </small></label>
+        <input id="email" type="email" placeholder="example@gmail.com" required />
+      </div>
+
+      <div class="form-group">
+        <label for="Bikash">Bikash Treansaction ID</label>
+        <input id="Bikash" type="text" placeholder="TrxID: 10 Digits" />
+      </div>
+
+      <!-- Actions: Submit -->
+      <div class="actions span-3" style="justify-content:space-between; align-items:center;">
+        <div style="color:#bffaff; font-weight:600">Selected Club Logo shown above</div>
+        <div>
+          <button class="btn" type="submit">Submit</button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <div class="copyright">
+          <p>&copy; 2025 Class Mate by SRM Technologies. All rights reserved.</p>
+        </div>
+        <div class="social-links">
+          <span>Follow us:</span>
+          <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.twitter.com" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i
+              class="fab fa-instagram"></i></a>
+          <a href="https://www.linkedin.com" target="_blank" aria-label="LinkedIn"><i
+              class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Form submitted ✓</div>
+
+  <script>
+    /* club -> file mapping to avoid relying on string manipulation */
+    const clubLogoMap = {
+      LUSC: "images/sports_club_logo.jpeg",
+      LUPS: "images/photography_club_logo.jpeg",
+      LUMUNA: "images/MUN_club_logo.jpeg",
+      LUDC: "images/Debating_club_logo.jpeg",
+      LUCC: "images/culturer_club_logo.png",
+      LUIEEE: "images/IEEE_club_logo.jpeg",
+      LULC: "images/language_Club.jpeg",
+      LURS: "images/research_club_logo.jpeg",
+      LUBC: "images/business_club_logo.png",
+      LUSS: "images/social_service_club_logo.jpeg"
+    };
+
+    const clubFeeMap = {
+      LUSC: "50 TK",
+      LUPS: "80 TK",
+      LUMUNA: "100 TK",
+      LUDC: "70 TK",
+      LUCC: "60 TK",
+      LUIEEE: "60 TK",
+      LULC: "70 TK",
+      LURS: "100 TK",
+      LUBC: "100 TK",
+      LUSS: "50 TK"
+    };
+
+    const topLogo = document.getElementById("topLogo");
+    const clubSelect = document.getElementById("clubSelect");
+    const feeBox = document.getElementById("feeBox");
+    const form = document.getElementById("clubForm");
+    const toast = document.getElementById("toast");
+
+    // Default fallback SVG logo
+    const defaultLogoSVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300e0ff;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%2300b3ff;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='90' fill='url(%23grad)' opacity='0.9'/%3E%3Ctext x='100' y='115' text-anchor='middle' font-size='48' fill='%23fff' font-family='Arial, sans-serif' font-weight='bold'%3ELU%3C/text%3E%3Ctext x='100' y='145' text-anchor='middle' font-size='16' fill='%23fff' font-family='Arial, sans-serif'%3EClubs%3C/text%3E%3C/svg%3E";
+
+    // Handle image load errors - use SVG fallback
+    topLogo.addEventListener("error", function () {
+      this.src = defaultLogoSVG;
+    });
+
+    clubSelect.addEventListener("change", () => {
+      const val = clubSelect.value;
+      // logo
+      if (val && clubLogoMap[val]) {
+        topLogo.src = clubLogoMap[val];
+      } else {
+        topLogo.src = "images/default.png";
+        topLogo.onerror = function () { this.src = defaultLogoSVG; };
+      }
+      // fee
+      feeBox.textContent = "Membership fee: " + (clubFeeMap[val] || "—");
+    });
+    /* Background video playlist */
+    const videoList = [
+      "images/home_video.mp4",
+      "images/video_1.mp4",
+      "images/video_2.mp4",
+      "images/video_3.mp4",
+      "images/video_4.mp4",
+      "images/club_video.mp4"
+    ];
+
+    let currentVideo = 0;
+    const bgVideo = document.getElementById("bgVideo");
+
+    function playNextVideo() {
+      bgVideo.src = videoList[currentVideo];
+      bgVideo.load();     // ensures browser loads new video
+      bgVideo.play();     // plays it immediately
+      currentVideo = (currentVideo + 1) % videoList.length;
+    }
+    bgVideo.addEventListener("ended", playNextVideo);
+    playNextVideo();
+
+
+    // Simple validation helper
+    function markError(el) {
+      el.classList.add("input-error");
+      setTimeout(() => el.classList.remove("input-error"), 2200);
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      // required fields ids
+      const requiredIds = ["clubSelect", "department", "batch", "section", "fullname", "studentId", "phone", "email"];
+      let ok = true;
+      for (const id of requiredIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const value = (el.value || "").trim();
+        if (!value) {
+          ok = false;
+          markError(el);
+          el.focus();
+          alert("Please fill: " + (el.previousElementSibling ? el.previousElementSibling.innerText : id));
+          break;
+        }
+        // phone pattern check
+        if (id === "phone") {
+          const pattern = /^01[0-9]{9}$/;
+          if (!pattern.test(value)) {
+            ok = false;
+            markError(el);
+            alert("Please enter a valid phone number (11 digits starting with 01).");
+            el.focus();
+            break;
+          }
+        }
+        // student id basic check (digits)
+        if (id === "studentId") {
+          if (!/^\d+$/.test(value)) {
+            ok = false;
+            markError(el);
+            alert("Student ID should contain only digits.");
+            el.focus();
+            break;
+          }
+        }
+        //email basic check
+        if (id === "email") {
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailPattern.test(value)) {
+            ok = false;
+            markError(el);
+            alert("Please enter a valid email address.");
+            el.focus();
+            break;
+          }
+        }
+        //BKash Transaction ID
+        if (id == "Bikash") {
+          if (!/^\d[1-9A-Z]{10}$/.test(value)) {
+            ok = false;
+            markError(el);
+            alert("Bikash Transaction ID should be 10 digits.");
+            el.focus();
+            break;
+          }
+        }
+      }
+
+      if (!ok) return;
+
+      // success: show toast + reset form (you can replace with actual submit logic)
+      toast.style.display = "block";
+      setTimeout(() => toast.style.display = "none", 3000);
+
+      // capture submitted data (you can send to server/Firebase here)
+      const data = {
+        club: clubSelect.value,
+        fee: clubFeeMap[clubSelect.value] || null,
+        department: document.getElementById("department").value,
+        batch: document.getElementById("batch").value,
+        section: document.getElementById("section").value,
+        fullname: document.getElementById("fullname").value.trim(),
+        studentId: document.getElementById("studentId").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        note: document.getElementById("Bikash").value.trim()
+      };
+      console.log("submit payload:", data);
+
+      form.reset();
+      topLogo.src = "images/default.png";
+      topLogo.onerror = function () { this.src = defaultLogoSVG; };
+      feeBox.textContent = "Membership fee: —";
+    });
+
+    // Navbar toggle functionality
+    const navbarToggle = document.getElementById("navbarToggle");
+    const navbarMenu = document.getElementById("navbarMenu");
+
+    navbarToggle.addEventListener("click", () => {
+      navbarMenu.classList.toggle("active");
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!navbarToggle.contains(e.target) && !navbarMenu.contains(e.target)) {
+        navbarMenu.classList.remove("active");
+      }
+    });
+  </script>
+</body>
+
+</html>

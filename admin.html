@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard — ClassMate</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Navbar (similar to other pages) -->
+  <nav class="admin-nav">
+    <div class="navbar-container">
+      <div class="nav-logo">
+        <img src="https://images.seeklogo.com/logo-png/44/1/leading-university-logo-png_seeklogo-445048.png" alt="Logo">
+        <div class="heading">ClassMate <span style="color:#FF4500">Admin</span></div>
+      </div>
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="admin.html"><i class="fas fa-th-large"></i> Dashboard</a>
+        <a href="submitQ.html"><i class="fas fa-plus-circle"></i> Submit</a>
+      </div>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <main class="admin-main container">
+    <h2 style="margin-top:1rem">Administrator Dashboard</h2>
+    <p class="notes">Quick access to admin tasks. Click a card to open the corresponding management page.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Question Approvals</h3>
+        <p>Review submitted exam questions, approve approved ones so they appear on the site, or reject unwanted submissions.</p>
+        <div class="card-actions">
+          <a href="admin-approve.html">Open Approvals</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Manage Study Resources</h3>
+        <p>Frontend UI to add and organize study resources (PDFs, links, notes).</p>
+        <div class="card-actions">
+          <a href="admin-resources.html">Open Resources</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="admin-footer">
+    <small>Admin console — ClassMate © 2025</small>
+  </footer>
+</body>
+</html>

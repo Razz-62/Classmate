@@ -1,0 +1,151 @@
+:root {
+    --pink: #FF4500;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login {
+    padding: 20px;
+    background-color: #fff;
+    max-width: 500px;
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.login .heading {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    text-align: center;
+    color: #333;
+    padding: 0.8rem;
+    background: rgba(255, 120, 10, 0.15);
+    border: 2px solid var(--pink);
+    border-radius: 10px;
+}
+
+.login .heading span {
+    color: var(--pink);
+}
+
+.login .box {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-transform: none;
+    color: black;
+}
+
+.login .btn {
+    padding: 10px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 5rem;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1.5rem;
+}
+
+.login .btn:hover {
+    background-color: var(--pink);
+}
+
+.login .options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px;
+    font-size: 16px;
+}
+
+.login .options input[type="checkbox"] {
+    margin-right: 5px;
+}
+
+.login .forgot-password {
+    text-align: right;
+    font-size: 16px;
+    color: #007bff;
+}
+
+.login .forgot-password a {
+    text-decoration: none;
+    color: #007bff;
+}
+
+.login .forgot-password a:hover {
+    text-decoration: underline;
+}
+
+.login .already-account {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+.login .already-account a {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 1em;
+}
+
+.login .already-account a:hover {
+    text-decoration: underline;
+}
+
+.error {
+    color: red;
+    font-size: 0.9em;
+    margin-top: -6px;
+    margin-bottom: 6px;
+}
+
+.password-container {
+    position: relative;
+    width: 100%;
+}
+
+.password-container input {
+    width: 100%;
+    box-sizing: border-box;
+    /* ensures padding and borders are included in width */
+    padding-right: 42px;
+    /* space for the eye icon */
+    margin: 8px 0;
+}
+
+.password-container i {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.email-container {
+    position: relative;
+    width: 100%;
+}
+
+.email-container input {
+    width: 100%;
+    box-sizing: border-box;
+    /* ensures padding and borders are included in width */
+    padding-right: 42px;
+    /* space for the eye icon */
+    margin: 10px 0;
+}

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Question | University Question Bank</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --pink: #FF4500;
+    }
+
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+
+    nav {
+      background-color: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      position: sticky;
+      top: 0;
+      height: 85px;
+      z-index: 100;
+
+    }
+
+
+    .navbar-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      flex-wrap: wrap;
+      box-sizing: border-box;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-logo img {
+      height: 60px;
+    }
+
+    .nav-logo .heading {
+      font-size: 2rem;
+      color: #333;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .nav-logo .heading span {
+      color: var(--pink);
+    }
+
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #555;
+      font-size: 0.95rem;
+      padding: 0.5rem 0.8rem;
+      display: block;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--pink);
+    }
+
+
+    .nav-toggle {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #333;
+      cursor: pointer;
+      display: none;
+    }
+
+    .submit-container {
+      background: white;
+      padding: 3rem 2.5rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      max-width: 800px;
+      margin: 3rem auto;
+      width: 90%;
+      box-sizing: border-box;
+      overflow-x: hidden;
+    }
+
+
+    .submit-container h1 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: #333;
+      text-align: center;
+    }
+
+
+    .submit-container form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+
+    .submit-container label {
+      font-weight: 500;
+      color: #000000;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+
+    .submit-container input,
+    .submit-container select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      background-color: #fff;
+
+    }
+
+
+    input[type="file"] {
+      border: 1px solid #ccc;
+      background-color: #fafafa;
+      cursor: pointer;
+    }
+
+    #progress-container {
+      display: none;
+      margin-top: -0.5rem;
+    }
+
+    #progress-bar {
+      height: 8px;
+      width: 0%;
+      background-color: var(--pink);
+      border-radius: 5px;
+      transition: width 0.3s;
+    }
+
+
+    .submit-container button {
+      background-color: #515151;
+      color: white;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 5rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      width: 100%;
+    }
+
+    .submit-container button:hover {
+      background-color: var(--pink);
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background-color: #1f2937;
+      color: #ccc;
+      padding: 2rem 1rem;
+      /* Reduced from 3rem to 2rem */
+      width: 100%;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    footer a {
+      color: #ccc;
+      text-decoration: none;
+      margin: 0 0.5rem;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      color: var(--pink);
+    }
+
+    /* Footer bottom */
+    .footer-bottom {
+      text-align: center;
+      margin-top: 1rem;
+      /* Reduced spacing */
+      border-top: 1px solid #333;
+      padding-top: 0.5rem;
+      /* Reduced padding */
+      font-size: 0.9rem;
+    }
+
+
+    @media (max-width: 992px) {
+      .nav-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        width: 100%;
+        display: none;
+        background-color: #fff;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 99;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        padding: 1rem 2rem;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links a {
+        width: 100%;
+        text-align: left;
+      }
+
+      .submit-container {
+        padding: 2rem 1.5rem;
+        width: 95%;
+      }
+
+      .submit-container h1 {
+        font-size: 1.7rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-logo .heading {
+        font-size: 1.5rem;
+      }
+
+      .nav-links a {
+        font-size: 0.9rem;
+      }
+
+      .submit-container {
+        padding: 1.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="navbar-container">
+      <div class="nav-logo">
+        <img src="https://images.seeklogo.com/logo-png/44/1/leading-university-logo-png_seeklogo-445048.png"
+          alt="University Logo">
+        <h1 class="heading">University<span> Question Bank </span></h1>
+      </div>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="study-material.html">Find Material</a>
+        <a href="#">Submit Questions</a>
+        <a href="PreviousQ.html">Previous Questions</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Submit Question Section -->
+  <div class="submit-container">
+    <h1>Submit Your Question</h1>
+    <form id="submit-question-form">
+      <div>
+        <label for="course-code">Course Code</label>
+        <input type="text" id="course-code" placeholder="e.g. CSE-1111" required>
+      </div>
+      <div>
+        <label for="course-title">Course Title</label>
+        <input type="text" id="course-title" placeholder="e.g. Introduction to Computing" required>
+      </div>
+      <div>
+        <label for="department">Department</label>
+        <select id="department" required>
+          <option value="">Select Department</option>
+          <option value="BBA">Business Administration</option>
+          <option value="CSE">Computer Science</option>
+          <option value="ENG">English</option>
+          <option value="EEE">Electrical Engineering</option>
+          <option value="CE">Civil Engineering</option>
+          <option value="ARCH">Architecture</option>
+          <option value="LAW">Law</option>
+          <option value="ISLAMIC">Islamic Studies</option>
+          <option value="PH">Public Health</option>
+          <option value="THM">Tourism and Hospitality Management</option>
+          <option value="BANGLA">Bangla</option>
+        </select>
+      </div>
+      <div>
+        <label for="semester">Semester</label>
+        <select id="semester" required>
+          <option value="">Select Semester</option>
+          <option value="Summer">Summer</option>
+          <option value="Fall">Fall</option>
+          <option value="Spring">Spring</option>
+        </select>
+      </div>
+      <div>
+        <label for="year">Year</label>
+        <select id="year" required>
+          <option value="">Select Year</option>
+          <option value="2022">2022</option>
+          <option value="2023">2023</option>
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+        </select>
+      </div>
+      <div>
+        <label for="file-upload">Upload PDF File</label>
+      <input type="file" id="file-upload" accept=".pdf" required>
+      </div>
+      <div>
+        <button type="submit" id="submit-btn"><i class="fas fa-paper-plane"></i> Submit Question</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <div class="copyright">
+          <p>&copy; 2025 ClassMate by SRM Technologies. All rights reserved.</p>
+        </div>
+        <div class="social-links">
+          <span>Follow us:</span>
+          <a href="https://www.facebook.com" target="_blank" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://www.twitter.com" target="_blank" aria-label="Twitter">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="https://www.instagram.com" target="_blank" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="submitQ.js"></script>
+
+</body>
+
+</html>

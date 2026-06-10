@@ -1,0 +1,327 @@
+:root {
+  --pink: #FF4500;
+  --blue: #1e90ff;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+  --gray-900: #0f172a;
+}
+
+/* Base Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--gray-50);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Admin Navigation */
+.admin-nav {
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav-logo img {
+  height: 60px;
+  width: auto;
+}
+
+.nav-logo .heading {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  margin-left: auto; /* push links to the right */
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--gray-600);
+  font-size: 0.95rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--pink);
+  background: var(--gray-50);
+}
+
+/* Mobile nav toggle */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: var(--gray-700);
+}
+
+/* Admin Header */
+.admin-header {
+  background: white;
+  padding: 2rem 1.5rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.admin-header h1 {
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: 1.75rem;
+  color: var(--gray-800);
+  font-weight: 600;
+}
+
+/* Main Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  flex: 1;
+}
+
+.admin-main {
+  margin-bottom: 2rem;
+}
+
+/* Notes Section */
+.notes {
+  background: white;
+  border-left: 4px solid var(--blue);
+  padding: 1rem 1.25rem;
+  margin-bottom: 2rem;
+  border-radius: 0 6px 6px 0;
+  color: var(--gray-600);
+  font-size: 0.95rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Pending List */
+.pending-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.pending-item {
+  background: linear-gradient(to bottom right, white, var(--gray-50));
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.pending-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+.pending-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.pending-title {
+  font-weight: 600;
+  color: var(--gray-800);
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.pending-meta {
+  color: var(--gray-500);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.pending-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.btn-approve {
+  background: #22c55e;
+  color: white;
+}
+
+.btn-approve:hover {
+  background: #16a34a;
+}
+
+.btn-reject {
+  background: #ef4444;
+  color: white;
+}
+
+.btn-reject:hover {
+  background: #dc2626;
+}
+
+.empty {
+  text-align: center;
+  padding: 2rem;
+  color: var(--gray-500);
+  background: white;
+  border-radius: 8px;
+  border: 2px dashed var(--gray-200);
+}
+
+/* Footer */
+.admin-footer {
+  background: var(--gray-800);
+  color: var(--gray-400);
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar-container {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  /* Hide nav links by default on mobile; show when .active is added */
+  .nav-links {
+    display: none;
+  }
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-toggle {
+    display: block;
+    margin-left: auto; /* push hamburger to right when links are hidden */
+    align-self: center;
+  }
+
+  .nav-links a {
+    width: 100%;
+    text-align: center;
+  }
+
+  .admin-header {
+    padding: 1.5rem 1rem;
+  }
+
+  .admin-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .container {
+    padding: 1rem;
+  }
+
+  .pending-header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .pending-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Form/grid adjustments for small screens inside admin pages */
+@media (max-width: 600px) {
+  /* Make two-column form rows collapse to single column */
+  #add form > div,
+  #resourceForm > div {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Search areas stack vertically */
+  .search-container,
+  #list > div,
+  .search-container > * {
+    flex-direction: column;
+  }
+
+  /* Make action buttons full width */
+  .pending-actions .btn,
+  .controls button,
+  .card a,
+  .resource-link {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pending-item {
+  animation: fadeIn 0.3s ease-out;
+}
